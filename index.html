@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Locked Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="decor.css" rel="stylesheet">
+</head>
+<body>
+
+<div id="game-title">✦ The Locked Study ✦</div>
+
+<div id="game-wrap">
+  <div id="room">
+    <div class="room-light"></div>
+
+
+    <div class="hotspot" id="door" onclick="clickDoor()">
+      <span class="hs-label">door</span>
+    </div>
+
+
+    <div class="hotspot" id="window-obj" onclick="clickWindow()">
+      <div class="window-pane"></div>
+      <div class="window-pane"></div>
+      <div class="window-pane"></div>
+      <div class="window-pane"></div>
+      <span class="hs-label">window</span>
+    </div>
+
+  
+  
+    <div class="hotspot" id="painting" onclick="clickPainting()">
+      <div class="painting-inner">
+        <div class="painting-moon"></div>
+        <div class="painting-tree"></div>
+      </div>
+      <span class="hs-label">painting</span>
+    </div>
+
+   
+    <div class="hotspot" id="bookshelf" onclick="clickBookshelf()">
+      <div class="shelf-row">
+        <div class="book b1"></div><div class="book b2"></div>
+        <div class="book b3"></div><div class="book b8"></div>
+      </div>
+      <div class="shelf-row">
+        <div class="book b4"></div><div class="book b5"></div>
+        <div class="book b6"></div><div class="book b7"></div>
+      </div>
+      <div class="shelf-row">
+        <div class="book b3"></div><div class="book b1"></div>
+        <div class="book b4"></div><div class="book b2"></div>
+      </div>
+      <span class="hs-label">bookshelf</span>
+    </div>
+
+ 
+ <div class="hotspot" id="desk" onclick="clickDesk()">
+  <span class="desk-leg desk-leg--left"></span>
+  <span class="desk-leg desk-leg--right"></span>
+  <span class="desk-item" title="lamp">🕯️</span>
+  <span class="desk-item" title="note">📜</span>
+  <span class="hs-label">desk</span>
+</div>
+
+    <div id="msg-bar"></div>
+  </div>
+
+  
+  <div id="inventory">
+    <span id="inv-label">Inventory</span>
+    <div class="inv-item" id="inv-0"><span class="tooltip">empty</span></div>
+    <div class="inv-item" id="inv-1"><span class="tooltip">empty</span></div>
+    <div class="inv-item" id="inv-2"><span class="tooltip">empty</span></div>
+    <div class="inv-item" id="inv-3"><span class="tooltip">empty</span></div>
+  </div>
+</div>
+
+
+<div class="panel-overlay" id="panel-door">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel('panel-door')">✕</button>
+    <h2>The Oak Door</h2>
+    <p id="door-text">mysterious door blocking your way. its tightly locked.</p>
+  </div>
+</div>
+
+
+<div class="panel-overlay" id="panel-window">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel('panel-window')">✕</button>
+    <h2>The Window</h2>
+    <p>heavy fog blocks your vision . you can only assume its raining from the sound of raindrops brushing against the roof.<br><br>
+    A small note is left near the frame. It reads:<br><br>
+    <em style="color:var(--gold-light)">"the owner loved art and paintings , his love became obsession and eventually, it drove him mad <u>this was the study where he spent his last moments in</u>. he believed he reached some sort of enlightment in his final moments...>"</em></p></p>
+
+<br><br>
+  <p><em >you get a bad feeling about that..</em></p>
+</div>
+  
+</div>
+
+
+<div class="panel-overlay" id="panel-bookshelf">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel('panel-bookshelf')">✕</button>
+    <h2>The Bookshelf</h2>
+    <p>a bunch of books lie there in silence you spot the thick layer of dust building up</p>
+    <br>
+    <button class="safe-btn" onclick="openBook()">Take the old book</button>
+  </div>
+</div>
+
+
+<div class="panel-overlay" id="panel-book">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel('panel-book')">✕</button>
+    <h2>The Old Book</h2>
+    <p>A journal of sorts. Most pages are water-damaged and illegible. You flip to page 42...</p>
+    <div class="book-page">
+      "...and so the ritual shall be completed ... the ethereal painting I have ever commissioned. in that year , <span class="code-highlight">1</span><span class="code-highlight">8</span><span class="code-highlight">8</span><span class="code-highlight">0</span>"
+    </div>
+  </div>
+</div>
+
+
+<div class="panel-overlay" id="panel-painting">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel('panel-painting')">✕</button>
+    <h2>Behind the Painting</h2>
+    <p id="safe-desc">The painting swings open to reveal a small iron safe set into the wall. A three-digit combination lock.</p>
+    <div class="safe-box" id="safe-box">
+      <p style="font-size:0.75rem;color:var(--dim);margin-bottom:4px;">ENTER COMBINATION</p>
+      <div class="combo-display">
+        <input class="combo-digit" id="d0" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" onkeydown="digitKey(event,0)">
+        <input class="combo-digit" id="d1" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" onkeydown="digitKey(event,1)">
+        <input class="combo-digit" id="d2" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" onkeydown="digitKey(event,2)">
+        <input class="combo-digit" id="d3" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" onkeydown="digitKey(event,3)">
+      </div>
+      <button class="safe-btn" onclick="trySafe()">OPEN</button>
+      <div id="safe-feedback"></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="panel-overlay" id="panel-desk">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel('panel-desk')">✕</button>
+    <h2>The Writing Desk</h2>
+    <p>A candlestick flickers on the corner. A single sheet of parchment lies on the surface, scrawled in faded ink:</p>
+    <br>
+    <p style="color:var(--paper);font-style:italic;font-size:0.78rem;line-height:1.8">" i found it!! i have finally found it !! as i gaze at it with longin burning in my eyes it gazes back at me , its waiting  , i too cant wait to be joined with you<br>im coming my beloved."</p>
+  </div>
+</div>
+
+
+
+<!-- to edit-->
+<div id="win-screen">
+  <h1> Escaped? </h1>
+  <p>You found the key and unlocked the door.<br>an eerie silence greets you as you get swallowed in the darkeness of the corridor.</p>
+  <button id="play-again" onclick="resetGame()">Play Again</button>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
